@@ -1,0 +1,1830 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="sonnet">
+  <title>Feliz Navidad, Familia De Santis — Edición de Nochebuena 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="[suspicious link removed]" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Sonnet) */
+      --background: #f5efe0;
+      --surface-container-low: #f8f3e7;
+      --surface-container: #ece3cf;
+      --surface-container-high: #e4d8bf;
+
+      /* Ink */
+      --on-surface: #1f1a17;
+      --on-surface-variant: #4a3f38;
+
+      /* Rules */
+      --outline: #a8843f;
+      --outline-variant: #d8c7a3;
+
+      /* Accents */
+      --primary: #6b1424;
+      --on-primary: #f5efe0;
+      --primary-container: #efe0dc;
+      --on-primary-container: #4a0d18;
+      --secondary: #2f4a3a;
+      --tertiary: #a8843f;
+      --error: #9b2c1f;
+      --on-error: #f5efe0;
+
+      /* Data series */
+      --data-1: #6b1424;
+      --data-2: #2f4a3a;
+      --data-3: #a8843f;
+      --data-4: #3d5a73;
+      --data-context: #b9ad9c;
+
+      /* Fonts */
+      --font-headline: 'Cormorant Garamond', Georgia, serif;
+      --font-body: 'Crimson Pro', Georgia, serif;
+      --font-label: 'Cormorant Garamond', Georgia, serif;
+      --font-tree: 'IBM Plex Mono', monospace;
+
+      /* Shape */
+      --rounded: 0;
+      --rounded-lg: 0;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --gilt-rule: 1px solid var(--outline);
+      --gilt-hairline: 1px solid var(--outline-variant);
+      --gilt-frame-inset: 5px;
+      --paper-vignette: inset 0 0 90px rgb(120 90 40 / 0.16);
+
+      /* Festive palette tokens (all WCAG-safe on #f8f3e7 / #f5efe0) */
+      --pine-deep: #183a26;
+      --pine-mid: #275238;
+      --pine-light: #356949;
+      --tree-crimson: #8b182a;
+      --tree-ruby: #6b1424;
+      --tree-amber: #8c5a08;
+      --tree-copper: #9e4f0e;
+      --tree-trunk: #5c3a21;
+      --tree-trunk-dim: #734e32;
+      --candle-halo: rgb(212 162 56 / 0.42);
+      --candle-halo-soft: rgb(212 162 56 / 0.22);
+      --plate-glow: radial-gradient(circle at 50% 42%, rgb(255 248 228 / 0.95) 0%, rgb(248 243 231 / 0.98) 65%, rgb(236 227 207 / 0.88) 100%);
+      --gift-red: #9c1b2e;
+      --gift-red-shade: #731120;
+      --gift-red-lid: #b32237;
+      --gift-flake: #fbf6eb;
+      --gift-ribbon: #d4a64a;
+      --gift-ribbon-deep: #8c651c;
+      --sky-backdrop: transparent;
+      --scrim-soft: rgb(245 239 224 / 0.65);
+
+      /* Shared tokens */
+      --positive: #2f4a3a;
+      --warning: #8c5a08;
+      --focus: #6b1424;
+
+      /* Narrative type scale */
+      --display-size: clamp(2.45rem, 1.5rem + 3.6vw, 4.35rem);
+      --headline-size: clamp(1.75rem, 1.25rem + 1.8vw, 2.5rem);
+      --subhead-size: clamp(1.2rem, 1.05rem + 0.55vw, 1.45rem);
+      --body-size: clamp(1.125rem, 1.05rem + 0.25vw, 1.25rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.14vw, 0.85rem);
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 240ms;
+      --dur-long: 520ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.68;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    .page-shell {
+      position: relative;
+      min-height: 100vh;
+      box-shadow: var(--paper-vignette);
+    }
+
+    #winter-sky {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.9;
+      transition: opacity var(--dur-long) var(--ease-out);
+    }
+
+    #winter-sky.is-paused {
+      opacity: 0;
+    }
+
+    .page-grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-2xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography helpers */
+    .kicker {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--primary);
+      margin: 0;
+    }
+
+    h1, h2, h3 {
+      font-family: var(--font-headline);
+      color: var(--on-surface);
+      margin: 0;
+      font-weight: 500;
+    }
+
+    .hero-title {
+      font-size: var(--display-size);
+      font-style: italic;
+      line-height: 1.06;
+      letter-spacing: -0.005em;
+      margin-top: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+
+    .hero-title strong {
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    .section-heading {
+      text-align: center;
+      margin-bottom: var(--space-lg);
+    }
+
+    .section-title {
+      font-size: var(--headline-size);
+      font-style: italic;
+      line-height: 1.14;
+      border-bottom: var(--gilt-hairline);
+      padding-bottom: var(--space-sm);
+      display: inline-block;
+      min-width: min(100%, 24ch);
+    }
+
+    .measure {
+      max-width: 64ch;
+      margin-inline: auto;
+      text-align: left;
+    }
+
+    .section-intro {
+      max-width: 64ch;
+      margin: 0 auto var(--space-lg);
+      text-align: center;
+      color: var(--on-surface-variant);
+    }
+
+    .drop-cap::first-letter {
+      float: left;
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 3.5em;
+      line-height: 0.84;
+      padding: 0.06em 0.1em 0 0;
+      color: var(--primary);
+    }
+
+    /* Treatment 1: Gilt double frame (only once on hero) */
+    .gilt-frame {
+      background: var(--surface-container-low);
+      border: var(--gilt-rule);
+      outline: var(--gilt-rule);
+      outline-offset: calc(-1 * var(--gilt-frame-inset));
+      padding: var(--space-2xl) var(--space-xl);
+      text-align: center;
+    }
+
+    .hero-lede {
+      max-width: 54ch;
+      margin: var(--space-md) auto var(--space-lg);
+      color: var(--on-surface-variant);
+      font-size: var(--subhead-size);
+      line-height: 1.5;
+    }
+
+    /* Treatment 4: Verse block */
+    .verse {
+      font-family: var(--font-headline);
+      font-style: italic;
+      font-size: var(--subhead-size);
+      line-height: 1.48;
+      color: var(--secondary);
+      border-left: var(--gilt-rule);
+      padding-left: var(--space-md);
+      max-width: 38ch;
+      margin: var(--space-lg) auto 0;
+      text-align: left;
+    }
+
+    .hero-nav {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: var(--space-sm) var(--space-md);
+      margin-top: var(--space-lg);
+      padding-top: var(--space-md);
+      border-top: var(--gilt-hairline);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .hero-nav a {
+      color: var(--primary);
+      text-decoration: none;
+      border-bottom: 1px solid var(--outline);
+      padding-bottom: 2px;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      transition: color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+    }
+
+    .hero-nav a:hover {
+      color: var(--on-primary-container);
+      border-color: var(--primary);
+    }
+
+    .hero-nav span.middot {
+      color: var(--on-surface-variant);
+      align-self: center;
+    }
+
+    /* Tree Section: Asymmetric workspace with spatial contiguity */
+    .tree-workbench {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.9fr);
+      gap: var(--space-xl);
+      align-items: start;
+      margin-top: var(--space-xl);
+    }
+
+    .tree-plate {
+      container-type: inline-size;
+      background: var(--plate-glow);
+      border: var(--gilt-rule);
+      padding: var(--space-lg) var(--space-md);
+      position: relative;
+      cursor: grab;
+      user-select: none;
+      touch-action: pan-y;
+    }
+
+    .tree-plate:active {
+      cursor: grabbing;
+    }
+
+    .tree-plate-caption {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      border-bottom: var(--gilt-hairline);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+    }
+
+    .tree-plate-caption strong {
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    pre#escena {
+      margin: 0 auto;
+      font-family: var(--font-tree);
+      font-size: clamp(0.46rem, 1.72cqi, 0.88rem);
+      line-height: 1.1;
+      letter-spacing: 0.05em;
+      font-weight: 600;
+      white-space: pre;
+      text-align: center;
+      overflow: hidden;
+      min-height: 22rem;
+    }
+
+    /* Typographic tree character classes */
+    .t-star {
+      color: var(--tree-amber);
+      font-weight: 700;
+      text-shadow: 0 0 8px var(--candle-halo);
+    }
+    .t-leaf-d { color: var(--pine-deep); }
+    .t-leaf-m { color: var(--pine-mid); }
+    .t-leaf-l { color: var(--pine-light); }
+    .t-orn-red {
+      color: var(--tree-crimson);
+      font-weight: 700;
+    }
+    .t-bow {
+      color: var(--tree-ruby);
+      font-weight: 700;
+    }
+    .t-bow-knot {
+      color: var(--tree-amber);
+      font-weight: 700;
+    }
+    .t-light-warm {
+      color: var(--tree-amber);
+      font-weight: 700;
+      text-shadow: 0 0 6px var(--candle-halo);
+    }
+    .t-light-soft {
+      color: var(--tree-copper);
+      font-weight: 600;
+      text-shadow: 0 0 4px var(--candle-halo-soft);
+    }
+    .t-butterfly {
+      color: var(--tree-copper);
+      font-weight: 700;
+      text-shadow: 0 0 8px var(--candle-halo);
+    }
+    .t-trunk { color: var(--tree-trunk); font-weight: 600; }
+    .t-trunk-d { color: var(--tree-trunk-dim); }
+    .t-bell-gold {
+      color: var(--tree-amber);
+      font-weight: 700;
+      text-shadow: 0 0 5px var(--candle-halo-soft);
+    }
+    .t-bell-red {
+      color: var(--tree-crimson);
+      font-weight: 700;
+    }
+    .t-bell-green {
+      color: var(--pine-deep);
+      font-weight: 700;
+    }
+    .t-dimmed {
+      opacity: 0.28;
+    }
+    .t-spotlight {
+      text-shadow: 0 0 10px var(--candle-halo);
+    }
+
+    /* Controls & Motif Guide Panel */
+    .tree-sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    .control-panel {
+      background: var(--surface-container-low);
+      border-block: var(--gilt-rule);
+      padding: var(--space-lg) var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .panel-title {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-style: italic;
+      color: var(--primary);
+      border-bottom: var(--gilt-hairline);
+      padding-bottom: var(--space-xs);
+    }
+
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .control-label {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .btn {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border: 1px solid var(--primary);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--on-primary-container);
+      border-color: var(--on-primary-container);
+    }
+
+    .btn-secondary {
+      background-color: transparent;
+      color: var(--primary);
+      border: 1px solid var(--primary);
+    }
+
+    .btn-secondary:hover,
+    .btn-secondary[aria-pressed="true"] {
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .btn-chip {
+      background-color: var(--background);
+      color: var(--on-surface);
+      border: var(--gilt-hairline);
+      flex: 1 1 auto;
+    }
+
+    .btn-chip:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .btn-chip[aria-pressed="true"] {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--primary);
+    }
+
+    input[type="range"] {
+      width: 100%;
+      min-height: 44px;
+      accent-color: var(--primary);
+      cursor: pointer;
+      background: transparent;
+    }
+
+    /* Motif inspector list */
+    .motif-list {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xs);
+    }
+
+    .motif-btn {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: 1px solid transparent;
+      border-bottom: var(--gilt-hairline);
+      padding: var(--space-sm) var(--space-sm);
+      min-height: 44px;
+      cursor: pointer;
+      display: grid;
+      grid-template-columns: 3.4rem minmax(0, 1fr);
+      gap: var(--space-sm);
+      align-items: center;
+      font-family: var(--font-body);
+      color: var(--on-surface);
+      transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+    }
+
+    .motif-btn:hover {
+      background-color: var(--surface-container);
+    }
+
+    .motif-btn[aria-pressed="true"] {
+      background-color: var(--primary-container);
+      border-color: var(--primary);
+    }
+
+    .motif-glyph {
+      font-family: var(--font-tree);
+      font-size: 0.95rem;
+      font-weight: 700;
+      text-align: center;
+      padding: var(--space-xs);
+      background: var(--surface-container-low);
+      border: var(--gilt-hairline);
+    }
+
+    .motif-name {
+      display: block;
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.05rem;
+      line-height: 1.2;
+      color: var(--on-surface);
+    }
+
+    .motif-desc {
+      display: block;
+      font-size: 0.92rem;
+      line-height: 1.35;
+      color: var(--on-surface-variant);
+    }
+
+    .motif-note-card {
+      background: var(--surface-container);
+      border-left: 2px solid var(--primary);
+      padding: var(--space-sm) var(--space-md);
+      font-size: 0.98rem;
+      color: var(--on-surface);
+    }
+
+    /* Key figures strip (Sonnet Treatment 3) */
+    .figures-strip {
+      border-block: var(--gilt-rule);
+      padding-block: var(--space-lg);
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-lg);
+      text-align: center;
+      margin-block: var(--space-lg);
+    }
+
+    .figure-item {
+      padding-inline: var(--space-sm);
+    }
+
+    .figure-label {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--primary);
+      display: block;
+    }
+
+    .figure-value {
+      font-family: var(--font-headline);
+      font-style: italic;
+      font-size: clamp(2rem, 1.5rem + 1.5vw, 2.75rem);
+      line-height: 1.15;
+      color: var(--on-surface);
+      display: block;
+      margin-block: var(--space-xs);
+    }
+
+    .figure-caption {
+      font-style: italic;
+      font-size: 0.98rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Gifts Section */
+    .gift-reader {
+      background: var(--surface-container-low);
+      border-block: var(--gilt-rule);
+      padding: var(--space-xl) var(--space-lg);
+      margin-bottom: var(--space-xl);
+      max-width: 78ch;
+      margin-inline: auto;
+      transition: background-color var(--dur-short) var(--ease-out);
+    }
+
+    .gift-reader-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      border-bottom: var(--gilt-hairline);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+
+    .gift-tag {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--secondary);
+      border: 1px solid var(--secondary);
+      padding: 2px 10px;
+      border-radius: var(--rounded-full);
+    }
+
+    .gift-reader-title {
+      font-family: var(--font-headline);
+      font-style: italic;
+      font-size: var(--headline-size);
+      line-height: 1.15;
+      color: var(--primary);
+      margin-bottom: var(--space-sm);
+    }
+
+    .gift-reader-body {
+      font-size: var(--body-size);
+      line-height: 1.72;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-md);
+    }
+
+    .gift-reader-toast {
+      font-family: var(--font-headline);
+      font-style: italic;
+      font-size: 1.15rem;
+      color: var(--secondary);
+      border-left: var(--gilt-rule);
+      padding-left: var(--space-md);
+      margin: 0 0 var(--space-lg);
+    }
+
+    .gift-reader-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      padding-top: var(--space-md);
+      border-top: var(--gilt-hairline);
+    }
+
+    /* Interactive Red Snowflake Gift Boxes Grid */
+    .gifts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .gift-card-wrap {
+      container-type: inline-size;
+    }
+
+    .gift-box-btn {
+      width: 100%;
+      background: var(--surface-container-low);
+      border: var(--gilt-hairline);
+      padding: var(--space-md) var(--space-sm) var(--space-md);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-sm);
+      text-align: center;
+      color: var(--on-surface);
+      min-height: 44px;
+      transition: transform var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+    }
+
+    .gift-box-btn:hover {
+      transform: translateY(-4px);
+      border-color: var(--primary);
+      background-color: var(--surface-container);
+    }
+
+    .gift-box-btn.is-active {
+      border-color: var(--primary);
+      background-color: var(--primary-container);
+    }
+
+    .gift-svg {
+      width: 108px;
+      height: 108px;
+      display: block;
+      overflow: visible;
+    }
+
+    .gift-lid {
+      transform-origin: 24px 48px;
+      transition: transform var(--dur-long) var(--ease-out);
+    }
+
+    .gift-box-btn:hover .gift-lid {
+      transform: translateY(-3px);
+    }
+
+    .gift-box-btn.is-opened .gift-lid {
+      transform: translateY(-10px) rotate(-7deg);
+    }
+
+    /* SVG token fills */
+    .svg-box-front { fill: var(--gift-red); }
+    .svg-box-side { fill: var(--gift-red-shade); }
+    .svg-box-lid { fill: var(--gift-red-lid); }
+    .svg-ribbon { fill: var(--gift-ribbon); }
+    .svg-ribbon-dark { fill: var(--gift-ribbon-deep); }
+    .svg-flake {
+      stroke: var(--gift-flake);
+      fill: none;
+      stroke-linecap: round;
+      stroke-width: 1.8;
+    }
+    .svg-flake-dot { fill: var(--gift-flake); }
+
+    .gift-box-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--primary);
+    }
+
+    .gift-box-label {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.1rem;
+      line-height: 1.25;
+      color: var(--on-surface);
+    }
+
+    .gift-box-status {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--secondary);
+    }
+
+    /* Footer colophon */
+    .colophon {
+      text-align: center;
+      border-top: var(--gilt-rule);
+      padding-top: var(--space-lg);
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .colophon p {
+      margin: var(--space-xs) 0;
+    }
+
+    /* Container & Responsive rules */
+    @container (max-width: 165px) {
+      .gift-svg {
+        width: 88px;
+        height: 88px;
+      }
+    }
+
+    @media (max-width: 900px) {
+      .tree-workbench {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md) var(--space-sm) var(--space-2xl);
+        gap: var(--space-xl);
+      }
+      .gilt-frame {
+        padding: var(--space-xl) var(--space-md);
+      }
+      .figures-strip {
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--space-md);
+      }
+      .gift-reader {
+        padding: var(--space-lg) var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <canvas id="winter-sky" aria-hidden="true"></canvas>
+
+    <div class="page-grid">
+      <!-- 1. PORTADA ENMARCADA EN ORO -->
+      <header class="gilt-frame">
+        <p class="kicker">Nochebuena · 24 de diciembre de 2026</p>
+        <h1 class="hero-title">Feliz Navidad, <strong>Familia De Santis</strong></h1>
+        <p class="hero-lede">
+          Un cuaderno interactivo de Navidad preparado para celebrar nuestra mesa,
+          el árbol encendido y los deseos que compartimos para el año que comienza.
+        </p>
+        <blockquote class="verse">
+          «Donde se reúne la familia, hasta el invierno más quieto encuentra su luz más cálida.»
+        </blockquote>
+        <nav class="hero-nav" aria-label="Secciones de la tarjeta">
+          <a href="#arbol-familiar">El Árbol Tipográfico</a>
+          <span class="middot" aria-hidden="true">·</span>
+          <a href="#pilares-mesa">Nuestros Pilares</a>
+          <span class="middot" aria-hidden="true">·</span>
+          <a href="#regalos-familia">Seis Obsequios</a>
+        </nav>
+      </header>
+
+      <!-- 2. EL ÁRBOL INTERACTIVO EN LETRAS Y NÚMEROS -->
+      <section id="arbol-familiar" aria-labelledby="titulo-arbol">
+        <div class="section-heading">
+          <h2 class="section-title" id="titulo-arbol">El Árbol de Letras, Números y Luces</h2>
+        </div>
+
+        <p class="measure drop-cap">
+          Inspirado en un árbol navideño vestido de gala, este abeto tridimensional está tejido
+          íntegramente con las letras de <em>De Santis</em>, palabras de hogar y los números de este
+          2026. Entre sus ramas descansan adornos rojos, moños festivos, una guirnalda de luces
+          cálidas, mariposas luminosas y cascabeles dorados al pie del tronco.
+        </p>
+
+        <div class="tree-workbench">
+          <!-- Lámina del árbol -->
+          <div class="tree-plate" id="tree-plate" tabindex="0" aria-label="Lámina interactiva del árbol de Navidad. Arrastra horizontalmente o usa las flechas izquierda y derecha para girarlo.">
+            <div class="tree-plate-caption">
+              <span>Lámina I · <strong>Árbol 3D Tipográfico</strong></span>
+              <span id="angle-readout">Ángulo 0°</span>
+            </div>
+            <pre id="escena" aria-live="off"></pre>
+          </div>
+
+          <!-- Controles y guía de adornos -->
+          <aside class="tree-sidebar" aria-label="Controles e inspección del árbol">
+            <div class="control-panel">
+              <h3 class="panel-title">Iluminación y Movimiento</h3>
+
+              <div class="control-group">
+                <label class="control-label" for="tree-angle">
+                  <span>Girar el árbol manualmente</span>
+                  <span id="angle-label-val">0°</span>
+                </label>
+                <input type="range" id="tree-angle" min="0" max="360" value="0" step="1" oninput="handleAngleInput(this.value)">
+              </div>
+
+              <div class="btn-row">
+                <button type="button" class="btn btn-primary" id="btn-spin" aria-pressed="true" onclick="toggleSpin()">
+                  Pausar giro
+                </button>
+                <button type="button" class="btn btn-secondary" id="btn-snow" aria-pressed="true" onclick="toggleSnow()">
+                  Lluvia invernal: Sí
+                </button>
+              </div>
+
+              <div class="control-group">
+                <span class="control-label">Ritmo de las luces cálidas</span>
+                <div class="btn-row" role="group" aria-label="Ritmo de iluminación">
+                  <button type="button" class="btn btn-chip" data-light="serena" aria-pressed="true" onclick="setLightMode('serena')">Luz Serena</button>
+                  <button type="button" class="btn btn-chip" data-light="titileo" aria-pressed="false" onclick="setLightMode('titileo')">Titileo</button>
+                  <button type="button" class="btn btn-chip" data-light="guirnalda" aria-pressed="false" onclick="setLightMode('guirnalda')">Espiral</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="control-panel">
+              <h3 class="panel-title">Explorar cada adorno del árbol</h3>
+              <div class="motif-list" role="group" aria-label="Resaltar adornos del árbol">
+                <button type="button" class="motif-btn" data-motif="all" aria-pressed="true" onclick="selectMotif('all')">
+                  <span class="motif-glyph t-leaf-d">D·26</span>
+                  <span>
+                    <span class="motif-name">Vista completa del árbol</span>
+                    <span class="motif-desc">Todos los símbolos navideños encendidos en armonía.</span>
+                  </span>
+                </button>
+
+                <button type="button" class="motif-btn" data-motif="red" aria-pressed="false" onclick="selectMotif('red')">
+                  <span class="motif-glyph t-orn-red">@·0·8</span>
+                  <span>
+                    <span class="motif-name">Adornos rojos</span>
+                    <span class="motif-desc">Esferas carmesí repartidas entre el follaje de pino.</span>
+                  </span>
+                </button>
+
+                <button type="button" class="motif-btn" data-motif="bow" aria-pressed="false" onclick="selectMotif('bow')">
+                  <span class="motif-glyph t-bow">&gt;8&lt;</span>
+                  <span>
+                    <span class="motif-name">Moños festivos</span>
+                    <span class="motif-desc">Lazos rojos anudados con destello dorado en las ramas.</span>
+                  </span>
+                </button>
+
+                <button type="button" class="motif-btn" data-motif="butterfly" aria-pressed="false" onclick="selectMotif('butterfly')">
+                  <span class="motif-glyph t-butterfly">}✦{</span>
+                  <span>
+                    <span class="motif-name">Mariposas luminosas</span>
+                    <span class="motif-desc">Alas doradas que aletean suavemente sobre las puntas.</span>
+                  </span>
+                </button>
+
+                <button type="button" class="motif-btn" data-motif="light" aria-pressed="false" onclick="selectMotif('light')">
+                  <span class="motif-glyph t-light-warm">2*6</span>
+                  <span>
+                    <span class="motif-name">Luces cálidas</span>
+                    <span class="motif-desc">Guirnalda en espiral con destellos color miel.</span>
+                  </span>
+                </button>
+
+                <button type="button" class="motif-btn" data-motif="base" aria-pressed="false" onclick="selectMotif('base')">
+                  <span class="motif-glyph t-bell-gold">(0)J</span>
+                  <span>
+                    <span class="motif-name">Esferas y cascabeles en la base</span>
+                    <span class="motif-desc">Conjunto dorado y rojo al pie del tronco.</span>
+                  </span>
+                </button>
+              </div>
+              <p class="motif-note-card" id="motif-detail">
+                Seleccionen cualquiera de los adornos para aislarlo sobre el árbol mientras gira, o arrastren la lámina para observarlo desde otro ángulo.
+              </p>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- 3. INTERLUDIO EDITORIAL -->
+      <section id="pilares-mesa" aria-labelledby="titulo-pilares">
+        <div class="section-heading">
+          <h2 class="section-title" id="titulo-pilares">Un Año Más en la Casa De Santis</h2>
+        </div>
+
+        <div class="figures-strip">
+          <div class="figure-item">
+            <span class="figure-label">Memoria Compartida</span>
+            <span class="figure-value">365 días</span>
+            <span class="figure-caption">De esfuerzo, charlas y compañía</span>
+          </div>
+          <div class="figure-item">
+            <span class="figure-label">Bajo el Árbol</span>
+            <span class="figure-value">6 obsequios</span>
+            <span class="figure-caption">Escritos para abrir en familia</span>
+          </div>
+          <div class="figure-item">
+            <span class="figure-label">Horizonte Común</span>
+            <span class="figure-value">2027</span>
+            <span class="figure-caption">Un nuevo año por celebrar juntos</span>
+          </div>
+        </div>
+
+        <p class="measure drop-cap">
+          Más allá de los paquetes y las luces, lo que vuelve inolvidable cada diciembre en la
+          familia De Santis es saber que la mesa siempre tiene lugar, que los recuerdos de quienes
+          abrieron camino siguen vivos y que los pequeños gestos cotidianos nos sostienen durante
+          todo el año.
+        </p>
+      </section>
+
+      <!-- 4. REGALOS INTERACTIVOS CON CAJAS ROJAS DE COPOS DE NIEVE -->
+      <section id="regalos-familia" aria-labelledby="titulo-regalos">
+        <div class="section-heading">
+          <h2 class="section-title" id="titulo-regalos">Obsequios Navideños para la Familia</h2>
+        </div>
+
+        <p class="section-intro">
+          Hagan clic sobre cada caja roja con copos de nieve para abrir su lazo y leer el mensaje familiar que guarda en su interior.
+        </p>
+
+        <!-- Tarjeta de lectura contigua -->
+        <article class="gift-reader" id="gift-reader" aria-live="polite">
+          <div class="gift-reader-meta">
+            <span class="kicker" id="reader-kicker">Selección bajo el árbol</span>
+            <span class="gift-tag" id="reader-progress">0 de 6 abiertos</span>
+          </div>
+          <h3 class="gift-reader-title" id="reader-title">Elijan una caja para descubrir el primer mensaje</h3>
+          <p class="gift-reader-body" id="reader-body">
+            Cada una de las seis cajas rojas adornadas con copos de nieve contiene un deseo especial
+            dedicado a toda la familia De Santis: para la mesa compartida, la memoria del hogar, la
+            salud, la cercanía y el año 2027 que está por comenzar.
+          </p>
+          <p class="gift-reader-toast" id="reader-toast">
+            Toquen cualquiera de los seis obsequios aquí debajo para comenzar.
+          </p>
+          <div class="gift-reader-actions">
+            <div class="btn-row">
+              <button type="button" class="btn btn-secondary" id="btn-prev-gift" onclick="stepGift(-1)">Anterior</button>
+              <button type="button" class="btn btn-primary" id="btn-next-gift" onclick="stepGift(1)">Siguiente obsequio</button>
+            </div>
+            <button type="button" class="btn btn-chip" id="btn-open-all" onclick="openAllGifts()">Abrir todos</button>
+          </div>
+        </article>
+
+        <!-- Cuadrícula de las 6 cajas rojas con copos de nieve -->
+        <div class="gifts-grid" id="gifts-grid" role="list" aria-label="Cajas de regalo navideñas para la familia De Santis"></div>
+      </section>
+
+      <!-- 5. COLOFÓN -->
+      <footer class="colophon">
+        <p>Edición Especial de Nochebuena · Familia De Santis</p>
+        <p>24 de diciembre de 2026 · Con cariño para todo el hogar</p>
+      </footer>
+    </div>
+  </div>
+
+  <script>
+    // === 1. DATOS DE LOS SEIS REGALOS FAMILIARES DE SANTIS ===
+    const regalosFamilia = [
+      {
+        id: 0,
+        romano: `Obsequio I`,
+        titulo: `El calor de nuestra mesa`,
+        etiqueta: `Unión familiar`,
+        mensaje: `Que esta Nochebuena encuentre a toda la familia De Santis reunida alrededor de la misma mesa, entre risas sinceras, anécdotas contadas con alegría y ese abrazo que siempre nos recuerda adónde pertenecemos.`,
+        brindis: `Brindemos por las sobremesas largas y las puertas siempre abiertas.`
+      },
+      {
+        id: 1,
+        romano: `Obsequio II`,
+        titulo: `Memoria y raíces`,
+        etiqueta: `Tradición`,
+        mensaje: `Cada Navidad tiende un puente entre quienes nos enseñaron a celebrar con el corazón y las nuevas generaciones que hoy llenan la casa de entusiasmo. Gracias por cuidar las costumbres que dan identidad al hogar De Santis.`,
+        brindis: `Brindemos por la historia compartida que nos sostiene.`
+      },
+      {
+        id: 2,
+        romano: `Obsequio III`,
+        titulo: `Salud y serenidad`,
+        etiqueta: `Bienestar`,
+        mensaje: `Más allá de las luces del árbol, el mayor regalo que podemos desearnos es salud para disfrutar cada día, calma para atravesar cualquier desafío y tiempo sereno para acompañarnos sin apuros.`,
+        brindis: `Brindemos por un hogar tranquilo, fuerte y cuidado entre todos.`
+      },
+      {
+        id: 3,
+        romano: `Obsequio IV`,
+        titulo: `Cerca en todo momento`,
+        etiqueta: `Cercanía`,
+        mensaje: `Para quienes hoy comparten esta noche bajo el mismo techo y para quienes acompañan con el pensamiento desde otro lugar: el lazo De Santis nos reúne siempre en el mismo deseo de bienestar y afecto.`,
+        brindis: `Brindemos por cada reencuentro, cada visita y cada llamada oportuna.`
+      },
+      {
+        id: 4,
+        romano: `Obsequio V`,
+        titulo: `Esperanza para el 2027`,
+        etiqueta: `Porvenir`,
+        mensaje: `Que el año nuevo que ya asoma traiga proyectos cumplidos, aprendizajes valiosos y motivos frescos para celebrar juntos. Que nunca nos falten el entusiasmo ni la certeza de saber que contamos unos con otros.`,
+        brindis: `Brindemos por todos los planes buenos del año que llega.`
+      },
+      {
+        id: 5,
+        romano: `Obsequio VI`,
+        titulo: `Gratitud de fin de año`,
+        etiqueta: `Gratitud`,
+        mensaje: `Este último obsequio guarda simplemente un enorme gracias: por el apoyo silencioso de todo el año, por la paciencia, por el humor en los días grises y por hacer de esta familia un verdadero refugio. ¡Feliz Navidad, familia De Santis!`,
+        brindis: `Feliz Nochebuena y un luminoso 2027 para cada integrante del hogar.`
+      }
+    ];
+
+    const motifNotes = {
+      all: `Vista completa: las letras de "DE SANTIS", "PAZ", "HOGAR" y los números "2026" dan forma al abeto, sus adornos rojos, moños, luces, mariposas y cascabeles.`,
+      red: `Adornos rojos (@, 0, 8, Q): esferas carmesí distribuidas en las cuatro copas del abeto para evocar los clásicos ornamentos navideños.`,
+      bow: `Moños festivos (>8<, }0{): lazos de cinta roja anudados con centro dorado sobre las ramas exteriores del árbol.`,
+      butterfly: `Mariposas luminosas (}✦{, )✦(): posadas suavemente sobre los bordes de las ramas, alternan sus alas en tono miel luminoso.`,
+      light: `Luces cálidas (2, 0, 6, *, +): recorren el árbol en una guirnalda helicoidal continua desde la estrella hasta el pie.`,
+      base: `Esferas y cascabeles en la base ((0), (8), J, G): un arreglo dorado, verde pino y rojo que rodea el tronco del árbol.`
+    };
+
+    // === 2. CONSTRUCCIÓN DEL ÁRBOL 3D TIPOGRÁFICO CON LETRAS Y NÚMEROS ===
+    const COLS = 51;
+    const ROWS = 33;
+    const CX = Math.floor(COLS / 2);
+
+    const treeState = {
+      angle: 0,
+      spinning: true,
+      lightMode: `serena`,
+      activeMotif: `all`,
+      snowEnabled: true,
+      dragging: false,
+      dragStartX: 0,
+      dragStartAngle: 0,
+      tick: 0
+    };
+
+    const foliageChars = `DESANTIS2026PAZHOGARMWVA743`;
+    const lightChars = `2026*+`;
+
+    function normAngleDiff(a, b) {
+      let d = (a - b) % (Math.PI * 2);
+      if (d > Math.PI) d -= Math.PI * 2;
+      if (d < -Math.PI) d += Math.PI * 2;
+      return Math.abs(d);
+    }
+
+    function treeRadiusAtRow(r) {
+      if (r < 3 || r > 27) return 0;
+      const t = (r - 3) / 24;
+      const tier = (r - 3) % 6;
+      const tierFlare = (tier / 5) * 3.1;
+      return 2.2 + t * 15.8 + tierFlare;
+    }
+
+    // Semilla fija para adornos en coordenadas (row, theta)
+    const ornamentCatalog = [];
+    (function buildOrnamentCatalog() {
+      const goldenAngle = 2.39996323;
+      // Adornos rojos
+      for (let i = 0; i < 18; i++) {
+        const r = 5 + Math.floor((i / 18) * 22);
+        const theta = (i * goldenAngle) % (Math.PI * 2);
+        const glyphs = [`@`, `0`, `8`, `Q`, `O`];
+        ornamentCatalog.push({
+          type: `red`,
+          r,
+          theta,
+          glyph: glyphs[i % glyphs.length]
+        });
+      }
+      // Moños rojos con centro dorado (3 caracteres)
+      for (let i = 0; i < 9; i++) {
+        const r = 6 + i * 2 + (i % 2);
+        const theta = (i * 2.1 + 0.7) % (Math.PI * 2);
+        ornamentCatalog.push({
+          type: `bow`,
+          r,
+          theta
+        });
+      }
+      // Mariposas luminosas en bordes y ramas
+      for (let i = 0; i < 8; i++) {
+        const r = 6 + Math.floor(i * 2.6);
+        const theta = (i * 2.75 + 1.4) % (Math.PI * 2);
+        ornamentCatalog.push({
+          type: `butterfly`,
+          r,
+          theta,
+          phase: i * 0.9
+        });
+      }
+    })();
+
+    function escapeHtml(ch) {
+      if (ch === `<`) return `&lt;`;
+      if (ch === `>`) return `&gt;`;
+      if (ch === `&`) return `&amp;`;
+      return ch;
+    }
+
+    function getClassForCell(cellType, motifFilter) {
+      if (!cellType) return ``;
+      let isHighlighted = true;
+      if (motifFilter !== `all`) {
+        if (motifFilter === `red`) isHighlighted = cellType === `red`;
+        else if (motifFilter === `bow`) isHighlighted = cellType === `bow` || cellType === `bow-knot`;
+        else if (motifFilter === `butterfly`) isHighlighted = cellType === `butterfly`;
+        else if (motifFilter === `light`) isHighlighted = cellType === `light-warm` || cellType === `light-soft` || cellType === `star`;
+        else if (motifFilter === `base`) isHighlighted = cellType === `bell-gold` || cellType === `bell-red` || cellType === `bell-green` || cellType === `trunk`;
+      }
+
+      const map = {
+        'star': `t-star`,
+        'leaf-d': `t-leaf-d`,
+        'leaf-m': `t-leaf-m`,
+        'leaf-l': `t-leaf-l`,
+        'red': `t-orn-red`,
+        'bow': `t-bow`,
+        'bow-knot': `t-bow-knot`,
+        'light-warm': `t-light-warm`,
+        'light-soft': `t-light-soft`,
+        'butterfly': `t-butterfly`,
+        'trunk': `t-trunk`,
+        'trunk-d': `t-trunk-d`,
+        'bell-gold': `t-bell-gold`,
+        'bell-red': `t-bell-red`,
+        'bell-green': `t-bell-green`
+      };
+
+      const baseClass = map[cellType] || `t-leaf-m`;
+      if (!isHighlighted) return baseClass + ` t-dimmed`;
+      if (motifFilter !== `all`) return baseClass + ` t-spotlight`;
+      return baseClass;
+    }
+
+    function renderTreeFrame() {
+      const pre = document.getElementById(`escena`);
+      if (!pre) return;
+
+      const grid = Array.from({ length: ROWS }, () =>
+        Array.from({ length: COLS }, () => ({ ch: ` `, z: -999, type: null }))
+      );
+
+      function plot(r, c, ch, z, type) {
+        if (r < 0 || r >= ROWS || c < 0 || c >= COLS) return;
+        if (z >= grid[r][c].z) {
+          grid[r][c] = { ch, z, type };
+        }
+      }
+
+      const rot = (treeState.angle * Math.PI) / 180;
+      const tPhase = treeState.tick * 0.08;
+
+      // 1. Estrella superior (filas 0..2)
+      plot(0, CX, `*`, 50, `star`);
+      plot(1, CX - 2, `2`, 50, `star`);
+      plot(1, CX - 1, `A`, 50, `star`);
+      plot(1, CX, `✦`, 55, `star`);
+      plot(1, CX + 1, `N`, 50, `star`);
+      plot(1, CX + 2, `6`, 50, `star`);
+      plot(2, CX - 1, `+`, 48, `star`);
+      plot(2, CX, `8`, 52, `star`);
+      plot(2, CX + 1, `+`, 48, `star`);
+
+      // 2. Follaje 3D con letras y números + guirnalda de luces cálidas
+      for (let r = 3; r <= 27; r++) {
+        const radius = treeRadiusAtRow(r);
+        const steps = Math.max(24, Math.round(radius * 5.2));
+        const spiralTheta = (r - 3) * 0.62;
+
+        for (let s = 0; s < steps; s++) {
+          const localTheta = (s / steps) * Math.PI * 2;
+          const worldTheta = localTheta + rot;
+          const x = Math.sin(worldTheta) * radius;
+          const z = Math.cos(worldTheta) * radius;
+
+          if (z < -radius * 0.12) continue;
+
+          const col = Math.round(CX +x * 1.12);
+          const charIdx = (r * 7 + s * 3) % foliageChars.length;
+          let ch = foliageChars[charIdx];
+
+          let cellType = `leaf-m`;
+          if (z > radius * 0.55) cellType = `leaf-l`;
+          else if (z < radius * 0.18) cellType = `leaf-d`;
+
+          // Guirnalda en espiral
+          const dSpiral = normAngleDiff(localTheta, spiralTheta);
+          const dSpiral2 = normAngleDiff(localTheta, spiralTheta + Math.PI);
+          const onGarland = dSpiral < 0.24 || (r > 10 && dSpiral2 < 0.16);
+
+          if (onGarland && z > 0) {
+            const pulse = Math.sin(tPhase * 1.4 + r * 0.5 + localTheta * 2);
+            let lit = true;
+            if (treeState.lightMode === `titileo`) {
+              lit = Math.sin(tPhase * 2.8 + r * 1.7 + s) > -0.15;
+            } else if (treeState.lightMode === `guirnalda`) {
+              lit = Math.sin(tPhase * 2.2 - r * 0.6) > -0.35;
+            }
+            if (lit) {
+              ch = lightChars[(r + s) % lightChars.length];
+              cellType = pulse > 0.1 ? `light-warm` : `light-soft`;
+            }
+          }
+
+          plot(r, col, ch, z, cellType);
+        }
+      }
+
+      // 3. Adornos rojos, moños y mariposas luminosas
+      for (const item of ornamentCatalog) {
+        const radius = treeRadiusAtRow(item.r);
+        if (radius <= 0) continue;
+        const worldTheta = item.theta + rot;
+        const z = Math.cos(worldTheta) * radius;
+
+        if (z < 0.4) continue;
+        const x = Math.sin(worldTheta) * radius;
+        const col = Math.round(CX + x * 1.12);
+        if (item.type === `red`) {
+          plot(item.r, col, item.glyph, z + 3, `red`);
+        } else if (item.type === `bow`) {
+          plot(item.r, col - 1, `>`, z + 3.5, `bow`);
+          plot(item.r, col, `8`, z + 3.8, `bow-knot`);
+          plot(item.r, col + 1, `<`, z + 3.5, `bow`);
+        } else if (item.type === `butterfly`) {
+          const flap = Math.sin(tPhase * 1.9 + item.phase) > 0;
+          const leftWing = flap ? `}` : `)`;
+          const rightWing = flap ? `{` : `(`;
+          const bCol = Math.round(CX + x * 1.18);
+          plot(item.r, bCol - 1, leftWing, z + 5, `butterfly`);
+          plot(item.r, bCol, `✦`, z + 5.2, `butterfly`);
+          plot(item.r, bCol + 1, rightWing, z + 5, `butterfly`);
+        }
+      }
+
+      // 4. Tronco (filas 28..30)
+      const trunkPattern = `DESANTIS`;
+      for (let r = 28; r <= 30; r++) {
+        for (let dx = -2; dx <= 2; dx++) {
+          const ch = trunkPattern[(r + dx + 8) % trunkPattern.length];
+          plot(r, CX + dx, ch, 10, dx === 0 ? `trunk` : `trunk-d`);
+        }
+      }
+
+      // 5. Base con esferas y cascabeles (filas 30..32)
+      const baseItems = [
+        { r: 31, dx: -11, text: `(0)`, type: `bell-red` },
+        { r: 31, dx: -8, text: `J`, type: `bell-gold` },
+        { r: 31, dx: -6, text: `(8)`, type: `bell-gold` },
+        { r: 31, dx: 5, text: `(6)`, type: `bell-red` },
+        { r: 31, dx: 8, text: `G`, type: `bell-gold` },
+        { r: 31, dx: 10, text: `(0)`, type: `bell-green` },
+        { r: 32, dx: -13, text: `8`, type: `bell-gold` },
+        { r: 32, dx: -10, text: `(2)`, type: `bell-green` },
+        { r: 32, dx: -5, text: `0`, type: `bell-red` },
+        { r: 32, dx: -2, text: `2026`, type: `bell-gold` },
+        { r: 32, dx: 4, text: `J`, type: `bell-gold` },
+        { r: 32, dx: 7, text: `(8)`, type: `bell-red` },
+        { r: 32, dx: 12, text: `6`, type: `bell-gold` }
+      ];
+
+      for (const b of baseItems) {
+        for (let i = 0; i < b.text.length; i++) {
+          plot(b.r, CX + b.dx + i, b.text[i], 20, b.type);
+        }
+      }
+
+      // Construir HTML agrupando caracteres contiguos con la misma clase
+      const filter = treeState.activeMotif;
+      const linesHtml = [];
+      for (let r = 0; r < ROWS; r++) {
+        let line = ``;
+        let runClass = null;
+        let runText = ``;
+
+        for (let c = 0; c < COLS; c++) {
+          const cell = grid[r][c];
+          const cls = cell.ch === ` ` ? `` : getClassForCell(cell.type, filter);
+
+          if (cls === runClass) {
+            runText += escapeHtml(cell.ch);
+          } else {
+            if (runText) {
+              line += runClass ? `<span class="${runClass}">${runText}</span>` : runText;
+            }
+            runClass = cls;
+            runText = escapeHtml(cell.ch);
+          }
+        }
+        if (runText) {
+          line += runClass ? `<span class="${runClass}">${runText}</span>` : runText;
+        }
+        linesHtml.push(line);
+      }
+
+      pre.innerHTML = linesHtml.join(`\n`);
+
+      const roundedDeg = Math.round(((treeState.angle % 360) + 360) % 360);
+      const readout = document.getElementById(`angle-readout`);
+      const labelVal = document.getElementById(`angle-label-val`);
+      const slider = document.getElementById(`tree-angle`);
+      if (readout) readout.textContent = `Ángulo ${roundedDeg}°`;
+      if (labelVal) labelVal.textContent = `${roundedDeg}°`;
+      if (slider && !treeState.dragging) slider.value = String(roundedDeg);
+    }
+
+    // === 3. CONTROLES INTERACTIVOS DEL ÁRBOL ===
+    function handleAngleInput(val) {
+      const deg = Number(val);
+      if (Number.isNaN(deg)) return;
+      treeState.angle = deg;
+      treeState.spinning = false;
+      updateSpinButton();
+      renderTreeFrame();
+    }
+
+    function updateSpinButton() {
+      const btn = document.getElementById(`btn-spin`);
+      if (!btn) return;
+      btn.setAttribute(`aria-pressed`, String(treeState.spinning));
+      btn.textContent = treeState.spinning ? `Pausar giro` : `Reanudar giro`;
+    }
+
+    function toggleSpin() {
+      treeState.spinning = !treeState.spinning;
+      updateSpinButton();
+    }
+
+    function toggleSnow() {
+      treeState.snowEnabled = !treeState.snowEnabled;
+      const btn = document.getElementById(`btn-snow`);
+      const canvas = document.getElementById(`winter-sky`);
+      if (btn) {
+        btn.setAttribute(`aria-pressed`, String(treeState.snowEnabled));
+        btn.textContent = treeState.snowEnabled ? `Lluvia invernal: Sí` : `Lluvia invernal: No`;
+      }
+      if (canvas) {
+        canvas.classList.toggle(`is-paused`, !treeState.snowEnabled);
+      }
+    }
+
+    function setLightMode(mode) {
+      treeState.lightMode = mode;
+      const buttons = document.querySelectorAll(`[data-light]`);
+      buttons.forEach((btn) => {
+        const isCurrent = btn.getAttribute(`data-light`) === mode;
+        btn.setAttribute(`aria-pressed`, String(isCurrent));
+      });
+      renderTreeFrame();
+    }
+
+    function selectMotif(motif) {
+      treeState.activeMotif = motif;
+      const buttons = document.querySelectorAll(`[data-motif]`);
+      buttons.forEach((btn) => {
+        const isCurrent = btn.getAttribute(`data-motif`) === motif;
+        btn.setAttribute(`aria-pressed`, String(isCurrent));
+      });
+      const noteEl = document.getElementById(`motif-detail`);
+      if (noteEl && motifNotes[motif]) {
+        noteEl.textContent = motifNotes[motif];
+      }
+      renderTreeFrame();
+    }
+
+    // Arrastre y teclado sobre la lámina del árbol
+    function initTreePlateInteraction() {
+      const plate = document.getElementById(`tree-plate`);
+      if (!plate) return;
+
+      plate.addEventListener(`pointerdown`, (e) => {
+        treeState.dragging = true;
+        treeState.dragStartX = e.clientX;
+        treeState.dragStartAngle = treeState.angle;
+        treeState.spinning = false;
+        updateSpinButton();
+        plate.setPointerCapture(e.pointerId);
+      });
+
+      plate.addEventListener(`pointermove`, (e) => {
+        if (!treeState.dragging) return;
+        const dx = e.clientX - treeState.dragStartX;
+        treeState.angle = (treeState.dragStartAngle + dx * 0.7) % 360;
+        renderTreeFrame();
+      });
+
+      plate.addEventListener(`pointerup`, () => {
+        treeState.dragging = false;
+      });
+      plate.addEventListener(`pointercancel`, () => {
+        treeState.dragging = false;
+      });
+
+      plate.addEventListener(`keydown`, (e) => {
+        if (e.key === `ArrowLeft`) {
+          e.preventDefault();
+          treeState.spinning = false;
+          updateSpinButton();
+          treeState.angle = (treeState.angle - 12 + 360) % 360;
+          renderTreeFrame();
+        } else if (e.key === `ArrowRight`) {
+          e.preventDefault();
+          treeState.spinning = false;
+          updateSpinButton();
+          treeState.angle = (treeState.angle + 12) % 360;
+          renderTreeFrame();
+        }
+      });
+    }
+
+    // === 4. REGALOS INTERACTIVOS CON CAJAS ROJAS Y COPOS DE NIEVE ===
+    const giftState = {
+      currentId: null,
+      openedIds: new Set()
+    };
+
+    function buildGiftSvg(variantIndex) {
+      // Variaciones sutiles en la distribución de los copos sobre la caja roja
+      const offsetX = (variantIndex % 3) * 4 - 4;
+      const offsetY = (variantIndex % 2) * 3;
+      return `
+        <svg class="gift-svg" viewBox="0 0 140 140" aria-hidden="true">
+          <!-- Cuerpo principal de la caja roja -->
+          <rect class="svg-box-front" x="24" y="52" width="76" height="70"></rect>
+          <!-- Cara lateral derecha para volumen -->
+          <polygon class="svg-box-side" points="100,52 118,44 118,114 100,122"></polygon>
+          <!-- Cinta vertical dorada -->
+          <rect class="svg-ribbon" x="56" y="52" width="12" height="70"></rect>
+          <polygon class="svg-ribbon-dark" points="107,48 112,46 112,116 107,118"></polygon>
+
+          <!-- Copos de nieve blancos en la caja roja -->
+          <g transform="translate(${38 + offsetX}, ${74 + offsetY})">
+            <line class="svg-flake" x1="-8" y1="0" x2="8" y2="0"></line>
+            <line class="svg-flake" x1="-4" y1="-7" x2="4" y2="7"></line>
+            <line class="svg-flake" x1="4" y1="-7" x2="-4" y2="7"></line>
+          </g>
+          <g transform="translate(${84 - offsetX}, ${98 - offsetY})">
+            <line class="svg-flake" x1="-9" y1="0" x2="9" y2="0"></line>
+            <line class="svg-flake" x1="-4.5" y1="-7.8" x2="4.5" y2="7.8"></line>
+            <line class="svg-flake" x1="4.5" y1="-7.8" x2="-4.5" y2="7.8"></line>
+          </g>
+          <g transform="translate(${40 + offsetY}, ${106})">
+            <line class="svg-flake" x1="-6" y1="0" x2="6" y2="0"></line>
+            <line class="svg-flake" x1="-3" y1="-5.2" x2="3" y2="5.2"></line>
+            <line class="svg-flake" x1="3" y1="-5.2" x2="-3" y2="5.2"></line>
+          </g>
+          <g transform="translate(${85}, ${70 + offsetY})">
+            <line class="svg-flake" x1="-6" y1="0" x2="6" y2="0"></line>
+            <line class="svg-flake" x1="-3" y1="-5.2" x2="3" y2="5.2"></line>
+            <line class="svg-flake" x1="3" y1="-5.2" x2="-3" y2="5.2"></line>
+          </g>
+          <circle class="svg-flake-dot" cx="31" cy="61" r="1.8"></circle>
+          <circle class="svg-flake-dot" cx="92" cy="84" r="1.8"></circle>
+          <circle class="svg-flake-dot" cx="109" cy="68" r="1.6"></circle>
+          <circle class="svg-flake-dot" cx="111" cy="96" r="1.6"></circle>
+
+          <!-- Tapa móvil con lazo -->
+          <g class="gift-lid">
+            <rect class="svg-box-lid" x="20" y="38" width="84" height="16"></rect>
+            <polygon class="svg-box-side" points="104,38 122,30 122,46 104,54"></polygon>
+            <rect class="svg-ribbon" x="56" y="38" width="12" height="16"></rect>
+            <!-- Copos en la tapa -->
+            <circle class="svg-flake-dot" cx="34" cy="46" r="1.8"></circle>
+            <circle class="svg-flake-dot" cx="88" cy="45" r="1.8"></circle>
+            <!-- Moño superior -->
+            <path class="svg-ribbon" d="M62,38 C46,18 32,26 42,38 Z"></path>
+            <path class="svg-ribbon" d="M62,38 C78,18 92,26 82,38 Z"></path>
+            <circle class="svg-ribbon-dark" cx="62" cy="36" r="5"></circle>
+          </g>
+        </svg>
+      `;
+    }
+
+    function renderGiftsGrid() {
+      const container = document.getElementById(`gifts-grid`);
+      if (!container) return;
+
+      container.innerHTML = regalosFamilia
+        .map(
+          (g) => `
+          <div class="gift-card-wrap" role="listitem">
+            <button
+              type="button"
+              class="gift-box-btn"
+              id="gift-btn-${g.id}"
+              aria-pressed="false"
+              onclick="openGift(${g.id})"
+            >
+              ${buildGiftSvg(g.id)}
+              <span class="gift-box-num">${g.romano}</span>
+              <span class="gift-box-label">${g.titulo}</span>
+              <span class="gift-box-status" id="gift-status-${g.id}">Sin abrir</span>
+            </button>
+          </div>
+        `
+        )
+        .join(``);
+    }
+
+    function updateGiftUI() {
+      const progress = document.getElementById(`reader-progress`);
+      if (progress) {
+        progress.textContent = `${giftState.openedIds.size} de ${regalosFamilia.length} abiertos`;
+      }
+
+      for (const g of regalosFamilia) {
+        const btn = document.getElementById(`gift-btn-${g.id}`);
+        const status = document.getElementById(`gift-status-${g.id}`);
+        const isOpened = giftState.openedIds.has(g.id);
+        const isActive = giftState.currentId === g.id;
+
+        if (btn) {
+          btn.classList.toggle(`is-opened`, isOpened);
+          btn.classList.toggle(`is-active`, isActive);
+          btn.setAttribute(`aria-pressed`, String(isActive));
+        }
+        if (status) {
+          status.textContent = isOpened ? `Abierto` : `Sin abrir`;
+        }
+      }
+    }
+
+    function openGift(id) {
+      const gift = regalosFamilia.find((item) => item.id === id);
+      if (!gift) return;
+
+      giftState.currentId = id;
+      giftState.openedIds.add(id);
+
+      const kicker = document.getElementById(`reader-kicker`);
+      const title = document.getElementById(`reader-title`);
+      const body = document.getElementById(`reader-body`);
+      const toast = document.getElementById(`reader-toast`);
+
+      if (kicker) kicker.textContent = `${gift.romano} · ${gift.etiqueta}`;
+      if (title) title.textContent = gift.titulo;
+      if (body) body.textContent = gift.mensaje;
+      if (toast) toast.textContent = gift.brindis;
+
+      updateGiftUI();
+    }
+
+    function stepGift(delta) {
+      const total = regalosFamilia.length;
+      let next = 0;
+      if (giftState.currentId !== null) {
+        next = (giftState.currentId + delta + total) % total;
+      } else if (delta < 0) {
+        next = total - 1;
+      }
+      openGift(next);
+    }
+
+    function openAllGifts() {
+      for (const g of regalosFamilia) {
+        giftState.openedIds.add(g.id);
+      }
+      if (giftState.currentId === null) {
+        openGift(0);
+      } else {
+        updateGiftUI();
+      }
+    }
+
+    // === 5. LLUVIA INVERNAL SUTIL (COPOS Y CAJITAS SIN TEXTO ROMÁNTICO) ===
+    const skyCanvas = document.getElementById(`winter-sky`);
+    const skyCtx = skyCanvas ? skyCanvas.getContext(`2d`) : null;
+    let skyW = 0;
+    let skyH = 0;
+    let particles = [];
+
+    function readThemeColors() {
+      const styles = getComputedStyle(document.documentElement);
+      return {
+        gold: styles.getPropertyValue(`--outline`).trim(),
+        crimson: styles.getPropertyValue(`--gift-red`).trim(),
+        ribbon: styles.getPropertyValue(`--gift-ribbon`).trim(),
+        pine: styles.getPropertyValue(`--secondary`).trim()
+      };
+    }
+
+    function resizeSky() {
+      if (!skyCanvas) return;
+      skyW = skyCanvas.width = window.innerWidth;
+      skyH = skyCanvas.height = window.innerHeight;
+    }
+
+    function initParticles() {
+      particles = Array.from({ length: 34 }, (_, idx) => ({
+        x: Math.random() * (skyW || 1200),
+        y: Math.random() * (skyH || 800),
+        vy: 0.35 + Math.random() * 0.65,
+        vx: (Math.random() - 0.5) * 0.3,
+        size: 4 + Math.random() * 5,
+        rot: Math.random() * Math.PI * 2,
+        vrot: (Math.random() - 0.5) * 0.015,
+        kind: idx % 5 === 0 ? `gift` : `flake`,
+        alpha: 0.22 + Math.random() * 0.32
+      }));
+    }
+
+    function drawSkyFrame(palette) {
+      if (!skyCtx || !treeState.snowEnabled) return;
+      skyCtx.clearRect(0, 0, skyW, skyH);
+
+      for (const p of particles) {
+        skyCtx.save();
+        skyCtx.translate(p.x, p.y);
+        skyCtx.rotate(p.rot);
+        skyCtx.globalAlpha = p.alpha;
+
+        if (p.kind === `gift`) {
+          // Pequeña caja de regalo geométrica (sin ningún texto)
+          const s = p.size * 1.3;
+          skyCtx.fillStyle = palette.crimson;
+          skyCtx.fillRect(-s / 2, -s / 2, s, s);
+          skyCtx.fillStyle = palette.ribbon;
+          skyCtx.fillRect(-s * 0.14, -s / 2, s * 0.28, s);
+          skyCtx.fillRect(-s / 2, -s * 0.14, s, s * 0.28);
+        } else {
+          // Copo estrellado sutil en oro envejecido o verde pino
+          skyCtx.strokeStyle = p.alpha > 0.38 ? palette.gold : palette.pine;
+          skyCtx.lineWidth = 1.1;
+          for (let a = 0; a < 3; a++) {
+            const ang = (a * Math.PI) / 3;
+            const dx = Math.cos(ang) * p.size;
+            const dy = Math.sin(ang) * p.size;
+            skyCtx.beginPath();
+            skyCtx.moveTo(-dx, -dy);
+            skyCtx.lineTo(dx, dy);
+            skyCtx.stroke();
+          }
+        }
+        skyCtx.restore();
+
+        p.y += p.vy;
+        p.x += p.vx;
+        p.rot += p.vrot;
+
+        if (p.y > skyH + 20) {
+          p.y = -20;
+          p.x = Math.random() * skyW;
+        }
+        if (p.x < -20) p.x = skyW + 20;
+        if (p.x > skyW + 20) p.x = -20;
+      }
+    }
+
+    // === 6. BUCLE PRINCIPAL DE ANIMACIÓN ===
+    let animFrameId = null;
+    let themePalette = null;
+    const prefersReducedMotion = window.matchMedia(`(prefers-reduced-motion: reduce)`).matches;
+
+    function mainLoop() {
+      treeState.tick += 1;
+      if (treeState.spinning && !treeState.dragging && !prefersReducedMotion) {
+        treeState.angle = (treeState.angle + 0.42) % 360;
+      }
+      if (treeState.tick % 2 === 0 || treeState.dragging) {
+        renderTreeFrame();
+      }
+      if (!prefersReducedMotion && themePalette) {
+        drawSkyFrame(themePalette);
+      }
+      animFrameId = requestAnimationFrame(mainLoop);
+    }
+
+    function initApp() {
+      themePalette = readThemeColors();
+      resizeSky();
+      initParticles();
+      window.addEventListener(`resize`, resizeSky);
+
+      initTreePlateInteraction();
+      renderGiftsGrid();
+      renderTreeFrame();
+
+      if (prefersReducedMotion) {
+        treeState.spinning = false;
+        treeState.snowEnabled = false;
+        updateSpinButton();
+        const snowBtn = document.getElementById(`btn-snow`);
+        if (snowBtn) {
+          snowBtn.setAttribute(`aria-pressed`, `false`);
+          snowBtn.textContent = `Lluvia invernal: No`;
+        }
+        const skyEl = document.getElementById(`winter-sky`);
+        if (skyEl) skyEl.classList.add(`is-paused`);
+        return;
+      }
+
+      if (animFrameId) cancelAnimationFrame(animFrameId);
+      animFrameId = requestAnimationFrame(mainLoop);
+    }
+
+    initApp();
+  </script>
+</body>
+</html>
